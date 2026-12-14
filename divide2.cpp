@@ -40,27 +40,27 @@ bool hexIntersectsRect(double cx, double cy, double a, const Rect& origR) {
     const double eps = 1e-7;
     if (origR.w <= 2 * eps || origR.h <= 2 * eps) return false;
 
-    // Inset rectangle slightly to ignore zero-area edge/vertex grazes
+   
     Rect r = { origR.x + eps, origR.y + eps, origR.w - 2 * eps, origR.h - 2 * eps };
 
     double sqrt3 = sqrt(3.0);
     double halfH = (sqrt3 / 2.0) * a;
 
-    // 1. Bounding box rejection
+   
     if (cx + a < r.x || cx - a > r.x + r.w || cy + halfH < r.y || cy - halfH > r.y + r.h) {
         return false;
     }
-    // 2. Hexagon center inside rectangle
+   
     if (cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h) {
         return true;
     }
-    // 3. Rectangle corners inside hexagon
+    
     double rx[4] = {r.x, r.x + r.w, r.x + r.w, r.x};
     double ry[4] = {r.y, r.y, r.y + r.h, r.y + r.h};
     for (int i = 0; i < 4; ++i) {
         if (isPointInHex(rx[i], ry[i], cx, cy, a)) return true;
     }
-    // 4. Hexagon vertices inside rectangle
+
     double vx[6] = {cx - a, cx - 0.5 * a, cx + 0.5 * a, cx + a, cx + 0.5 * a, cx - 0.5 * a};
     double vy[6] = {cy, cy + halfH, cy + halfH, cy, cy - halfH, cy - halfH};
     for (int i = 0; i < 6; ++i) {
@@ -68,7 +68,7 @@ bool hexIntersectsRect(double cx, double cy, double a, const Rect& origR) {
             return true;
         }
     }
-    // 5. Edge-to-edge intersection
+   
     for (int i = 0; i < 6; ++i) {
         int nextH = (i + 1) % 6;
         for (int j = 0; j < 4; ++j) {
